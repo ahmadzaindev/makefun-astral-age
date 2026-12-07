@@ -18,7 +18,9 @@ def main():
     shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                  "keyframes.jpg"), out)
     assert os.path.getsize(out) <= 1_048_576, "gate: sheet over 1 MiB"
+    assert os.path.getsize(out) > 0, "gate: sheet is empty"
     print(out)
+    print("sheet bytes:", os.path.getsize(out))
 
 
 if __name__ == "__main__":
